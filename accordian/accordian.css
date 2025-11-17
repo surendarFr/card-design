@@ -1,0 +1,43 @@
+body{
+    box-sizing: border-box;
+    background-color: #fafafa;
+    color: black;
+    font-size: 24px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    max-width: 1200px;
+
+}
+.accordian .item input{
+    
+    display: none;
+}
+.accordian .title-txt{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background-color: #eee;
+    padding: 12px;
+    margin: 8px;
+}
+.accordian .content{
+    max-height: 0;
+    overflow: hidden;
+    background-color: #fafafa;
+    padding: 0px 12px;
+}
+.accordian .arrow{
+    transition: transform 0.3s;
+}
+.item input:checked + .title-txt .arrow{
+    transform: rotate(90deg);
+}
+.item input:checked ~ .content{
+    max-height: 520px;
+    padding: 12px;
+    color: black;
+}
+.accordian .content p{
+    margin:0;
+    line-height: 1.5;
+}
