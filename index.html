@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+       
+            <h2>Learning</h2>
+     
+        <nav>
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">Contact</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Service</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="container">
+                <div class="card" data-topic="Html" data-info="HTML (HyperText Markup Language) is used to structure web content.">
+                    <h2>Html</h2>
+                    <button>Learn More</button>
+                </div>
+                 <div class="card" data-topic="Html" data-info="HTML (HyperText Markup Language) is used to structure web content.">
+                    <h2>cCss</h2>
+                    <button>Learn More</button>
+                </div>
+                 <div class="card" data-topic="Html" data-info="HTML (HyperText Markup Language) is used to structure web content.">
+                    <h2>Javascript</h2>
+                    <button>learn More</button>
+                </div>
+                    <div class="card" data-topic="Html" data-info="HTML (HyperText Markup Language) is used to structure web content.">
+                    <h2>React.js</h2>
+                    <button>Learn more</button>
+                </div>
+           <div class="card" data-topic="Html" data-info="HTML (HyperText Markup Language) is used to structure web content.">
+                    <h2>Next.js</h2>
+                    <button>Learn More</button>
+                </div>
+                   <div class="card" data-topic="Html" data-info="HTML (HyperText Markup Language) is used to structure web content.">
+                    <h2>Redux</h2>
+                    <button>Learn More</button>
+                </div>
+                    <div class="card" data-topic="Html" data-info="HTML (HyperText Markup Language) is used to structure web content.">
+                    <h2>Node.js</h2>
+                    <button>Learn More</button>
+                </div>
+                    <div class="card" data-topic="Html" data-info="HTML (HyperText Markup Language) is used to structure web content.">
+                    <h2>Angular.js</h2>
+                    <button>Learn More</button>
+                </div>
+                 <div class="card" data-topic="java" data-info="HTML (HyperText Markup Language) is used to structure web content.">
+                    <h2>java</h2>
+                    <button>Learn More</button>
+                </div>
+                
+           
+        </div>
+    </main>
+    <footer>
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 class="modal-title"></h2>
+                <p class="modal-info"></p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const buttons=document.querySelectorAll('button')
+        const modal=document.getElementById("modal")
+        const modalTitle=document.querySelector(".modal-title")
+        const modalinfo=document.querySelector(".modal-info")
+        const closebtn=document.querySelector(".close")
+
+        buttons.forEach(btn=>{
+            btn.addEventListener('click',e=>{
+                const card=e.target.closest(".card")
+                modalTitle.textContent=card.dataset.topic
+                modalinfo.textContent=card.dataset.info
+                modal.style.display="flex";
+                                // console.log("card",modalTitle.textcontent)
+
+           
+            })
+        });
+        closebtn.addEventListener("click",()=>{
+            modal.style.display="none"
+        })
+        window.addEventListener("click",e=>{
+            if(e.target===modal){
+                modal.style.display="none"
+
+            }});
+    </script>
+    
+</body>
+</html>
